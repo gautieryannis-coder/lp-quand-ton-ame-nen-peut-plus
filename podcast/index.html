@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>5 minutes avec Yannis</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #EEF1F6; --card: #FFFFFF; --ink: #1F2A44; --muted: #5B6472; --gold: #B7791F; --gold-soft: #F3E6CF;
+  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0F1420; --card: #1A2133; --ink: #EEF1F7; --muted: #A3ACBD; --gold: #E0A84A; --gold-soft: #3A2F1C; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; margin: 0; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5;
+  display: grid; place-items: center; padding: 40px 16px;
+}
+.card { width: 100%; max-width: 460px; background: var(--card); border-radius: 20px; box-shadow: 0 18px 50px rgba(15,20,32,.12); padding: 32px 26px 28px; display: grid; gap: 22px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin: 0; }
+h1 { font-family: var(--font-display); font-size: clamp(26px, 6vw, 32px); line-height: 1.15; margin: 6px 0 0; }
+.by { color: var(--muted); margin: 6px 0 0; font-size: 15px; }
+.episode { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; background: var(--gold-soft); border-radius: 16px; padding: 18px; }
+.play { width: 68px; height: 68px; border-radius: 50%; border: 0; cursor: pointer; background: var(--gold); color: #fff; display: grid; place-items: center; }
+.play:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.play svg { width: 26px; height: 26px; fill: currentColor; }
+.ep-title { font-family: var(--font-display); font-size: 17px; font-weight: 600; margin: 0; line-height: 1.3; }
+.ep-meta { color: var(--muted); font-size: 14px; margin: 2px 0 0; }
+input[type="range"] { width: 100%; accent-color: var(--gold); margin: 0; }
+.times { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; margin-top: 6px; }
+.content { margin: 0; color: var(--muted); font-size: 15px; }
+.content b { color: var(--ink); font-weight: 600; }
+.contact { margin: 0; font-size: 14px; color: var(--muted); border-top: 1px solid var(--gold-soft); padding-top: 16px; }
+.contact a { color: var(--gold); }
+</style>
+</head>
+<body>
+<main class="card">
+  <div>
+    <p class="eyebrow">Podcast</p>
+    <h1>5 minutes avec Yannis</h1>
+    <p class="by">Pasteur Yannis Gautier · auteur, conférencier, animateur sur EMCI</p>
+  </div>
+  <section class="episode" aria-label="Épisode">
+    <button class="play" id="play" type="button" aria-label="Écouter l'épisode">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path id="icon" d="M8 5v14l11-7z"/></svg>
+    </button>
+    <div>
+      <p class="ep-title">Tu attends d'avoir la force</p>
+      <p class="ep-meta">Exemple d'épisode · 3 min 13</p>
+    </div>
+  </section>
+  <div>
+    <input type="range" id="seek" min="0" max="193" step="0.1" value="0" aria-label="Position dans l'épisode">
+    <div class="times"><span id="cur">0:00</span><span id="dur">3:13</span></div>
+  </div>
+  <p class="content">Chaque épisode : <b>une idée forte, une parole biblique, un encouragement concret et une prière.</b></p>
+  <p class="contact">Contact : <a href="mailto:contact@yannisgautier.com">contact@yannisgautier.com</a> · <a href="https://yannisgautier.com">yannisgautier.com</a></p>
+  <audio id="audio" src="tu-attends-d-avoir-la-force.mp3" preload="metadata"></audio>
+</main>
+<script>
+(function () {
+  var a = document.getElementById('audio'), b = document.getElementById('play'), i = document.getElementById('icon');
+  var s = document.getElementById('seek'), c = document.getElementById('cur'), d = document.getElementById('dur'), drag = false;
+  function f(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
+  function ico(p) { i.setAttribute('d', p ? 'M6 5h4v14H6zM14 5h4v14h-4z' : 'M8 5v14l11-7z'); b.setAttribute('aria-label', p ? 'Mettre en pause' : "Écouter l'épisode"); }
+  b.addEventListener('click', function () { if (a.paused) { a.play().catch(function () {}); } else { a.pause(); } });
+  a.addEventListener('play', function () { ico(true); });
+  a.addEventListener('pause', function () { ico(false); });
+  a.addEventListener('ended', function () { ico(false); });
+  a.addEventListener('loadedmetadata', function () { if (isFinite(a.duration)) { s.max = a.duration; d.textContent = f(a.duration); } });
+  a.addEventListener('timeupdate', function () { if (!drag) s.value = a.currentTime; c.textContent = f(a.currentTime); });
+  s.addEventListener('input', function () { drag = true; c.textContent = f(s.value); });
+  s.addEventListener('change', function () { a.currentTime = Number(s.value); drag = false; });
+})();
+</script>
+</body>
+</html>
