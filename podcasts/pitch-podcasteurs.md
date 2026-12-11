@@ -53,3 +53,18 @@ yannisgautier.com
 ## Relance J+7
 Objet : Re: {objet}
 Bonjour {Prénom}, je me permets de remonter ce message. Une seule question : est-ce que l'histoire de Yannis colle à votre ligne éditoriale ? Un oui ou un non me suffit, et je ne vous embête plus. Bien à vous, Sara
+
+## Vague 1 – brouillons Gmail créés le 11/12/2026 (en attente du feu vert de Yannis)
+| Média | Adresse | Fiabilité adresse | Brouillon Gmail |
+|---|---|---|---|
+| Brut | bonjour@brut.media | page officielle | r-7913540203179583786 |
+| Konbini | hello@konbini.com | annuaire 2019, peut rebondir | r-4014956269263178469 |
+| Booska-P | la-redac@booska-p.com | site officiel | r-4627786495525418636 |
+| Ça commence aujourd'hui (France 2) | cca@reservoir-prod.fr | site tiers | r755719220829934509 |
+| GDIY | contact@gdiy.fr | site officiel | r-6432610855864547577 |
+| LEGEND | contact@legendgroup.fr | vérifiée (réponse de Charlotte, 25/01/2025) | r8269608492210302814 – EN ATTENTE : polémique Pley été 2026 |
+
+Sans e-mail (message privé à faire depuis les comptes de Yannis) : Le Crayon, Zack en Roue Libre (Zack Nani), Loopsider, HugoDécrypte, Clique, Sept à Huit (TF1), Attention taulards (RTBF).
+Exclus (pas séculiers) : EMCI TV, TopChrétien, Les Lueurs, Regards protestants, Faut pas croire, Un beau jour.
+Déjà fait : « Dans les yeux d'Olivier » (France 2, 2022).
+Relance J+7 après envoi.
