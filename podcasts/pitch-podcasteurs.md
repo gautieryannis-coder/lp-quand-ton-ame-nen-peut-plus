@@ -54,7 +54,7 @@ yannisgautier.com
 Objet : Re: {objet}
 Bonjour {Prénom}, je me permets de remonter ce message. Une seule question : est-ce que l'histoire de Yannis colle à votre ligne éditoriale ? Un oui ou un non me suffit, et je ne vous embête plus. Bien à vous, Sara
 
-## Vague 1 – brouillons Gmail créés le 11/12/2026 (en attente du feu vert de Yannis)
+## Vague 1 – ENVOYÉE le 13/12/2026 (Brut, Konbini, Booska-P, Ça commence aujourd'hui, GDIY). LEGEND en attente. TopChrétien écarté (Yannis : médias séculiers uniquement).
 | Média | Adresse | Fiabilité adresse | Brouillon Gmail |
 |---|---|---|---|
 | Brut | bonjour@brut.media | page officielle | r-7913540203179583786 |
@@ -68,3 +68,6 @@ Sans e-mail (message privé à faire depuis les comptes de Yannis) : Le Crayon, 
 Exclus (pas séculiers) : EMCI TV, TopChrétien, Les Lueurs, Regards protestants, Faut pas croire, Un beau jour.
 Déjà fait : « Dans les yeux d'Olivier » (France 2, 2022).
 Relance J+7 après envoi.
+
+- 13/12 : Ça commence aujourd'hui a envoyé une réponse automatique (message bien reçu).
+- Relance J+7 programmée le lundi 21/12 à 9 h 13 (tâche « Relance J+7 des médias », session Sara – tâches programmées).
